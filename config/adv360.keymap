@@ -44,14 +44,14 @@
             timeout-ms = <40>;
             key-positions = <32 33>;
             bindings = <&kp N>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         leftm {
             timeout-ms = <40>;
             key-positions = <50 51>;
             bindings = <&kp M>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         rf2 {
@@ -64,47 +64,47 @@
             timeout-ms = <40>;
             key-positions = <23 25>;
             bindings = <&kp F3>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         rf4 {
             timeout-ms = <40>;
             key-positions = <41 25>;
             bindings = <&kp F4>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         rf5 {
             timeout-ms = <40>;
             key-positions = <24 25>;
             bindings = <&kp F5>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         rf6 {
             timeout-ms = <40>;
             key-positions = <25 42>;
             bindings = <&kp F6>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         rf7 {
             timeout-ms = <40>;
             key-positions = <24 57>;
             bindings = <&kp F7>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         lout {
             timeout-ms = <40>;
             key-positions = <66 69>;
-            bindings = <&out OUT_TOG>;
+            bindings = <&usb_connect>;  // was OUT_TOG: always USB + Windows layer
         };
 
         df_mod {
             timeout-ms = <50>;
             key-positions = <31 32>;
-            bindings = <&underbar_dd 4 UNDERSCORE>;
+            bindings = <&underbar_dd 5 UNDERSCORE>;
         };
 
         laltcmd {
@@ -122,65 +122,113 @@
         ctrlshiftt {
             timeout-ms = <40>;
             key-positions = <16 3 18>;
-            bindings = <&kp LS(RG(T))>;
+            bindings = <&kp LS(LC(T))>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        ctrlshiftt_mac {
+            timeout-ms = <40>;
+            key-positions = <16 3 18>;
+            bindings = <&kp LS(LG(T))>;
+            layers = <1>;  // Mac: Cmd
         };
 
         ralt2 {
             timeout-ms = <50>;
             key-positions = <41 56>;
             bindings = <&kp APOSTROPHE>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         creturn {
             timeout-ms = <50>;
             key-positions = <55 57 56>;
             bindings = <&kp RETURN>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         c_ctrlz {
             timeout-ms = <45>;
             key-positions = <30 32>;
-            bindings = <&mt LC(LEFT_ALT) RG(Z)>;
+            bindings = <&mt LC(LEFT_ALT) LC(Z)>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        c_ctrlz_mac {
+            timeout-ms = <45>;
+            key-positions = <30 32>;
+            bindings = <&mt LC(LEFT_ALT) LG(Z)>;
+            layers = <1>;  // Mac: Cmd
         };
 
         c_pausebreak {
             timeout-ms = <45>;
             key-positions = <54 55>;
             bindings = <&kp LG(LA(LCTRL))>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         c_nj {
             timeout-ms = <80>;
             key-positions = <42 55>;
             bindings = <&njcro>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         c_home {
             timeout-ms = <30>;
             key-positions = <71 72>;
             bindings = <&kp HOME>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // Windows
+        };
+
+        c_home_mac {
+            timeout-ms = <30>;
+            key-positions = <71 72>;
+            bindings = <&kp LG(LEFT)>;
+            layers = <1 10>;  // Mac: line start/end, caret-moving page up/down
         };
 
         c_end {
             timeout-ms = <50>;
             key-positions = <72 73>;
             bindings = <&kp END>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // Windows
+        };
+
+        c_end_mac {
+            timeout-ms = <50>;
+            key-positions = <72 73>;
+            bindings = <&kp LG(RIGHT)>;
+            layers = <1 10>;  // Mac: line start/end, caret-moving page up/down
         };
 
         c_pgup {
             timeout-ms = <50>;
             key-positions = <71 56>;
             bindings = <&kp PG_UP>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // Windows
+        };
+
+        c_pgup_mac {
+            timeout-ms = <50>;
+            key-positions = <71 56>;
+            bindings = <&kp LA(PG_UP)>;
+            layers = <1 10>;  // Mac: line start/end, caret-moving page up/down
         };
 
         c_pgdn {
             timeout-ms = <50>;
             key-positions = <73 71>;
             bindings = <&kp PG_DN>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // Windows
+        };
+
+        c_pgdn_mac {
+            timeout-ms = <50>;
+            key-positions = <73 71>;
+            bindings = <&kp LA(PG_DN)>;
+            layers = <1 10>;  // Mac: line start/end, caret-moving page up/down
         };
 
         c_dot {
@@ -193,14 +241,14 @@
             timeout-ms = <50>;
             key-positions = <57 56>;
             bindings = <&kp DOT>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         raltctrl {
             timeout-ms = <50>;
             key-positions = <43 41>;
             bindings = <&kp LG(LA(LEFT_CONTROL))>;
-            layers = <0>;
+            layers = <0 1>;
         };
 
         rslash {
@@ -213,6 +261,14 @@
         Mod.r_ctrl.alt {
             timeout-ms = <30>;
             bindings = <&kp LA(LCTRL)>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // all but Mac
+            key-positions = <41 43>;
+        };
+
+        Mod.r_ctrl.alt_mac {
+            timeout-ms = <30>;
+            bindings = <&kp LA(LGUI)>;
+            layers = <1>;  // Mac (Ctrl<->Cmd swapped)
             key-positions = <41 43>;
         };
 
@@ -268,25 +324,52 @@
         };
 
         ctrl_v {
-            bindings = <&kp RG(V)>;
+            bindings = <&kp LC(V)>;
             key-positions = <50 31>;
-            layers = <0>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        ctrl_v_mac {
+            bindings = <&kp LG(V)>;
+            key-positions = <50 31>;
+            layers = <1>;  // Mac: Cmd
         };
 
         ddddddd {
-            bindings = <&kp RG(C)>;
+            bindings = <&kp LC(C)>;
             key-positions = <32 17>;
-            layers = <0>;
+            layers = <0>;  // Windows: Ctrl
+            timeout-ms = <45>;
+        };
+
+        ddddddd_mac {
+            bindings = <&kp LG(C)>;
+            key-positions = <32 17>;
+            layers = <1>;  // Mac: Cmd
             timeout-ms = <45>;
         };
 
         ctrl_x {
-            bindings = <&kp RG(X)>;
+            bindings = <&kp LC(X)>;
             key-positions = <3 18>;
+            layers = <0>;  // Windows: Ctrl
+        };
+
+        ctrl_x_mac {
+            bindings = <&kp LG(X)>;
+            key-positions = <3 18>;
+            layers = <1>;  // Mac: Cmd
         };
 
         alt_right_left {
             bindings = <&kp LC(LEFT_ALT)>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // all but Mac
+            key-positions = <54 56>;
+        };
+
+        alt_right_left_mac {
+            bindings = <&kp LG(LEFT_ALT)>;
+            layers = <1>;  // Mac (Ctrl<->Cmd swapped)
             key-positions = <54 56>;
         };
 
@@ -298,6 +381,16 @@
 
     behaviors {
         #include "macros.dtsi"
+
+        // Mac Globe key: tap = Emoji & Symbols (Ctrl+Cmd+Space), hold = Mac fn layer
+        globe_fn: globe_fn {
+            compatible = "zmk,behavior-hold-tap";
+            label = "GLOBE_FN";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&kp>;
+        };
 
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
@@ -383,7 +476,7 @@
             label = "TAP_DANCE_ls_0";
             #binding-cells = <0>;
             tapping-term-ms = <200>;
-            bindings = <&mo 3>, <&kp PAUSE_BREAK>, <&date_now>;
+            bindings = <&mo 4>, <&kp PAUSE_BREAK>, <&date_now>;
         };
 
         pht5_semicolon: pht5_semicolon {
@@ -450,6 +543,34 @@
     };
 
     macros {
+        fn_globe_n: fn_globe_n {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            label = "FN_GLOBE_N";
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp N>, <&macro_release &kp GLOBE>;
+        };
+
+        fn_globe_c: fn_globe_c {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            label = "FN_GLOBE_C";
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp C>, <&macro_release &kp GLOBE>;
+        };
+
+        fn_globe_q: fn_globe_q {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            label = "FN_GLOBE_Q";
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp Q>, <&macro_release &kp GLOBE>;
+        };
+
+        fn_globe_d: fn_globe_d {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            label = "FN_GLOBE_D";
+            bindings = <&macro_press &kp GLOBE>, <&macro_tap &kp D>, <&macro_release &kp GLOBE>;
+        };
+
         date_now: date_now {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
@@ -466,17 +587,17 @@
             tap-ms = <5>;
         };
 
-        bl1: bl1 {
+        bl_mac: bl1 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_TOG &bt BT_SEL 0>;
+            bindings = <&out OUT_BLE &bt BT_SEL 1 &to 1>;  // BT1 = Mac -> Mac layer
             label = "BL1";
         };
 
-        bt2: bt2 {
+        bt1: bt2 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 1>;
+            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 0>;  // BT2 = Windows -> Windows layer
             label = "BT2";
         };
 
@@ -497,14 +618,14 @@
         bt5: new_macro {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 4>;
+            bindings = <&out OUT_BLE &bt BT_SEL 4 &to 0>;
             label = "NEW_MACRO";
         };
 
         usb_connect: usb_connect {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_USB &to 0>;
+            bindings = <&out OUT_USB &to 0>;  // USB = Windows -> Windows layer
             label = "USB_CONNECT";
         };
     };
@@ -516,9 +637,24 @@
             bindings = <
 &left_backlit         &kp NUMBER_1   &kp NUMBER_2  &x_3                &kp N4        &kp N5     &kp F1                                                                                                                                          &kp MINUS      &kp NUMBER_6  &kp SEMI  &kp Y         &kp PG_UP  &kp PG_DN              &kp EQUAL
 &kp TAB               &kp N0         &kp W         &kp E               &kp R         &mkp LCLK  &mkp RCLK                                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
-&mt LEFT_CONTROL ESC  &kp A          &kp S         &kp D               &kp F         &kp G      &tog 9                         &mt LS(LC(LEFT_WIN)) F4  &mt LS(LA(LCTRL)) F7         &mt LS(LA(LEFT_CONTROL)) F9  &mt LC(LS(LEFT_COMMAND)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 2 DOT  &tog 1
+&mt LEFT_CONTROL ESC  &kp A          &kp S         &kp D               &kp F         &kp G      &tog 1                         &mt LS(LC(LEFT_WIN)) F4  &mt LS(LA(LCTRL)) F7         &mt LS(LA(LEFT_CONTROL)) F9  &mt LC(LS(LEFT_COMMAND)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
 &kp RIGHT_SHIFT       &pht RSHFT Z   &kp Q         &kp C               &kp T         &kp V                                                              &mt LS(LG(LEFT_ALT)) F6      &mt LG(LA(LSHFT)) F8                                                      &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
-&td0_ls               &pht3 6 LCTRL  &kp LCTRL     &mt LEFT_WIN RCTRL  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL         &mt LA(LC(LEFT_WIN)) F5      &hklt LA(LC(LEFT_WIN)) 1     &pht4 6 ENTER                 &pht3 1 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &kp SEMI
+&td0_ls               &pht3 7 LCTRL  &kp LCTRL     &mt LEFT_WIN RCTRL  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL         &mt LA(LC(LEFT_WIN)) F5      &hklt LA(LC(LEFT_WIN)) 2     &pht4 7 ENTER                 &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &kp SEMI
+            >;
+        };
+
+        Mac {
+            // Layer 1: copy of Windows (layer 0).
+            // BT1 (&bl1) switches here automatically; USB (&usb_connect) and BT2 (&bt2) go back to layer 0.
+            // Only difference from layer 0: left home-row key (Caps position) hold = Left Cmd instead of Left Ctrl.
+            // The &tog 1 key (left home row, 7th) is the manual emergency switch between Windows and Mac.
+
+            bindings = <
+&left_backlit    &kp NUMBER_1  &kp NUMBER_2  &x_3            &kp N4        &kp N5     &kp F1                                                                                                                          &kp MINUS      &kp NUMBER_6  &kp SEMI  &kp Y         &kp LA(PG_UP)  &kp LA(PG_DN)              &kp EQUAL
+&kp TAB          &kp N0        &kp W         &kp E           &kp R         &mkp LCLK  &mkp RCLK                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
+&mt LGUI ESC     &kp A         &kp S         &kp D           &kp F         &kp G      &tog 1                         &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7          &mt LS(LA(LGUI)) F9    &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
+&kp RIGHT_SHIFT  &pht RSHFT Z  &kp Q         &kp C           &kp T         &kp V                                                           &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                         &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
+&td0_ls          &pht3 7 LGUI  &kp LGUI      &mt LCTRL RGUI  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL      &mt LA(LG(LCTRL)) F5         &hklt LA(LG(LCTRL)) 2  &pht4 7 ENTER          &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &globe_fn 10 LC(LG(SPACE))
             >;
         };
 
@@ -526,7 +662,7 @@
             bindings = <
 &kp F1  &kp F2          &kp F3        &kp F4        &kp F5        &kp F6  &trans                                                    &kp F7           &kp F8           &kp TAB           &kp SLASH     &kp ASTERISK       &kp EQUAL               &kp F13
 &trans  &trans          &kp NUMBER_6  &kp N7        &kp N9        &trans  &none                                                     &none            &kp KP_DIVIDE    &kp NUMBER_7      &kp NUMBER_8  &kp NUMBER_9       &kp MINUS               &trans
-&trans  &tog 0          &kp NUMBER_4  &to 0         &kp NUMBER_6  &trans  &none     &kp LCTRL  &kp LALT       &kp LGUI   &kp RCTRL  &kp PRINTSCREEN  &kp KP_MULTIPLY  &kp NUMBER_4      &kp NUMBER_5  &kp NUMBER_6       &pht5_semicolon 8 PLUS  &kp K_MUTE
+&trans  &tog 0          &kp NUMBER_4  &to 0         &kp NUMBER_6  &trans  &none     &kp LCTRL  &kp LALT       &kp LGUI   &kp RCTRL  &kp PRINTSCREEN  &kp KP_MULTIPLY  &kp NUMBER_4      &kp NUMBER_5  &kp NUMBER_6       &pht5_semicolon 9 PLUS  &kp K_MUTE
 &trans  &kp LEFT_SHIFT  &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &trans                       &trans         &kp PG_UP                              &trans           &kp NUMBER_1      &kp NUMBER_2  &kp NUMBER_3       &pht2 LEFT_SHIFT ENTER  &kp C_VOLUME_UP
 &trans  &trans          &kp LEFT      &kp DOWN      &kp N0                &kp BSPC  &kp DEL    &kp COMMA      &trans     &kp ENTER  &kp NUMBER_0                      &kp LEFT_BRACKET  &kp NUMBER_0  &kp RIGHT_BRACKET  &kp COMMA               &kp C_VOL_DN
             >;
@@ -544,11 +680,11 @@
 
         layer_mod {
             bindings = <
-&none         &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &studio_unlock                                            &trans                  &none  &none       &none       &none  &none            &none
-&none         &none         &none         &none         &none         &none         &bootloader                                               &bootloader             &none  &none       &none       &none  &none            &none
-&none         &none         &none         &none         &none         &none         &none           &none  &none      &bt BT_CLR  &none       &rgb_ug RGB_MEFS_CMD 5  &none  &none       &none       &none  &none            &bootloader
-&usb_connect  &out OUT_USB  &none         &none         &none         &none                                &none      &none                                           &none  &none       &none       &none  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_INC
-&out OUT_BLE  &bl1          &bt2          &bt3          &bt4                        &bt5            &bt5   &none      &none       &bl BL_TOG  &rgb_ug RGB_TOG                &bl BL_INC  &bl BL_DEC  &none  &kp C_VOL_DN     &kp C_BRIGHTNESS_DEC
+&none         &bl_mac       &bt1   &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &studio_unlock                                            &trans                  &none  &none       &none       &none  &none            &none
+&none         &none         &none  &none         &none         &none         &bootloader                                               &bootloader             &none  &none       &none       &none  &none            &none
+&none         &none         &none  &none         &none         &none         &none           &none  &none      &bt BT_CLR  &none       &rgb_ug RGB_MEFS_CMD 5  &none  &none       &none       &none  &none            &bootloader
+&usb_connect  &usb_connect  &none  &none         &none         &none                                &none      &none                                           &none  &none       &none       &none  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_INC
+&out OUT_BLE  &bl_mac       &bt1   &bt3          &bt4                        &bt5            &bt5   &none      &none       &bl BL_TOG  &rgb_ug RGB_TOG                &bl BL_INC  &bl BL_DEC  &none  &kp C_VOL_DN     &kp C_BRIGHTNESS_DEC
             >;
         };
 
@@ -592,6 +728,20 @@
             >;
         };
 
+        mac_fn {
+            // Layer 10: Mac fn layer, held via the Globe key on the Mac layer (tap = emoji picker).
+            // F full screen, E emoji, H desktop, A Dock, M menu bar, N notifications, C Control Center,
+            // Q Quick Note, D dictation, arrows = Home/End/PgUp/PgDn, Backspace = forward Delete.
+
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &kp LC(LG(SPACE))  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &kp LC(F3)  &trans  &fn_globe_d  &kp LC(LG(F))  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F11  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &fn_globe_q  &fn_globe_c  &trans  &trans  &trans  &trans  &trans  &fn_globe_n  &kp LC(F2)  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &kp DELETE  &trans  &trans  &trans  &trans  &trans  &kp LG(LEFT)  &kp LA(PG_UP)  &kp LA(PG_DN)  &kp LG(RIGHT)  &trans
+            >;
+        };
+
         layer_8 {
             bindings = <
 &trans  &trans  &trans        &trans        &trans  &trans  &trans                                      &trans  &trans  &trans     &trans        &trans         &trans  &trans
@@ -599,16 +749,6 @@
 &trans  &trans  &trans        &trans        &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &kp LEFT   &kp DOWN      &kp RIGHT      &trans  &trans
 &trans  &trans  &kp NUMBER_1  &kp NUMBER_2  &trans  &trans                  &trans      &trans                  &trans  &kp PG_UP  &kp SPACE     &kp PAGE_DOWN  &trans  &trans
 &trans  &trans  &trans        &kp N0        &trans          &trans  &trans  &trans      &trans  &trans  &trans          &trans     &trans        &trans         &trans  &trans
-            >;
-        };
-
-        Mac {
-            bindings = <
-&left_backlit         &kp NUMBER_1   &kp NUMBER_2  &x_3                &kp N4        &kp N5     &kp F1                                                                                                                                          &kp MINUS      &kp NUMBER_6  &kp SEMI  &kp Y         &kp PAGE_DOWN  &kp PG_DN              &kp EQUAL
-&kp TAB               &kp N3         &kp W         &kp E               &kp R         &mkp LCLK  &mkp RCLK                                                                                                                                       &kp F12        &kp PG_UP     &kp U     &kp I         &kp O          &kp SEMICOLON          &kp NON_US_BACKSLASH
-&mt LEFT_COMMAND ESC  &kp A          &kp S         &kp D               &kp F         &kp G      &to 0                          &mt LS(LC(LEFT_WIN)) F4  &mt LS(LA(LCTRL)) F7         &mt LS(LA(LEFT_CONTROL)) F9  &mt LC(LS(LEFT_COMMAND)) F10  &kp F11        &kp H         &kp J     &kp K         &kp L          &pht5_semicolon 2 DOT  &tog 1
-&kp RIGHT_SHIFT       &pht RSHFT Z   &kp Q         &kp C               &kp T         &kp V                                                              &mt LS(LG(LEFT_ALT)) F6      &mt LG(LA(LSHFT)) F8                                                      &kp B         &nj       &kp M         &kp P          &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
-&td0_ls               &pht3 6 LCTRL  &kp LCTRL     &mt LEFT_WIN RCTRL  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL         &mt LA(LC(LEFT_WIN)) F5      &hklt LA(LC(LEFT_WIN)) 1     &pht4 6 ENTER                 &pht3 1 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN       &kp RIGHT              &kp SEMI
             >;
         };
     };
