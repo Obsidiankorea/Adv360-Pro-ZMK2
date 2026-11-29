@@ -421,6 +421,8 @@
             flavor = "hold-preferred";
             tapping-term-ms = <200>;
             bindings = <&mo>, <&kp>;
+
+            hold-trigger-key-positions = <15 20 33 49 15 16 17 18 19 20 29 30 31 32 33 34 47 48 49 50 51 0 1 2 3 4 14 15 16 17 18 28 29 30 31 32 46 47 48 49 50 60 61 62 63 64 6 5>;
         };
 
         hm: homerow_mods {
