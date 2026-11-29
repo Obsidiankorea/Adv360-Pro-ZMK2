@@ -179,24 +179,56 @@
             timeout-ms = <30>;
             key-positions = <71 72>;
             bindings = <&kp HOME>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // Windows
+        };
+
+        c_home_mac {
+            timeout-ms = <30>;
+            key-positions = <71 72>;
+            bindings = <&kp LG(LEFT)>;
+            layers = <1 10>;  // Mac: line start/end, caret-moving page up/down
         };
 
         c_end {
             timeout-ms = <50>;
             key-positions = <72 73>;
             bindings = <&kp END>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // Windows
+        };
+
+        c_end_mac {
+            timeout-ms = <50>;
+            key-positions = <72 73>;
+            bindings = <&kp LG(RIGHT)>;
+            layers = <1 10>;  // Mac: line start/end, caret-moving page up/down
         };
 
         c_pgup {
             timeout-ms = <50>;
             key-positions = <71 56>;
             bindings = <&kp PG_UP>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // Windows
+        };
+
+        c_pgup_mac {
+            timeout-ms = <50>;
+            key-positions = <71 56>;
+            bindings = <&kp LA(PG_UP)>;
+            layers = <1 10>;  // Mac: line start/end, caret-moving page up/down
         };
 
         c_pgdn {
             timeout-ms = <50>;
             key-positions = <73 71>;
             bindings = <&kp PG_DN>;
+            layers = <0 2 3 4 5 6 7 8 9>;  // Windows
+        };
+
+        c_pgdn_mac {
+            timeout-ms = <50>;
+            key-positions = <73 71>;
+            bindings = <&kp LA(PG_DN)>;
+            layers = <1 10>;  // Mac: line start/end, caret-moving page up/down
         };
 
         c_dot {
@@ -618,7 +650,7 @@
             // The &tog 1 key (left home row, 7th) is the manual emergency switch between Windows and Mac.
 
             bindings = <
-&left_backlit    &kp NUMBER_1  &kp NUMBER_2  &x_3            &kp N4        &kp N5     &kp F1                                                                                                                          &kp MINUS      &kp NUMBER_6  &kp SEMI  &kp Y         &kp PG_UP  &kp PG_DN              &kp EQUAL
+&left_backlit    &kp NUMBER_1  &kp NUMBER_2  &x_3            &kp N4        &kp N5     &kp F1                                                                                                                          &kp MINUS      &kp NUMBER_6  &kp SEMI  &kp Y         &kp LA(PG_UP)  &kp LA(PG_DN)              &kp EQUAL
 &kp TAB          &kp N0        &kp W         &kp E           &kp R         &mkp LCLK  &mkp RCLK                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
 &mt LGUI ESC     &kp A         &kp S         &kp D           &kp F         &kp G      &tog 1                         &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7          &mt LS(LA(LGUI)) F9    &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
 &kp RIGHT_SHIFT  &pht RSHFT Z  &kp Q         &kp C           &kp T         &kp V                                                           &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                         &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
@@ -706,7 +738,7 @@
 &trans  &trans  &trans  &kp LC(LG(SPACE))  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp LC(F3)  &trans  &fn_globe_d  &kp LC(LG(F))  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &kp F11  &trans  &trans  &trans  &trans  &trans
 &trans  &trans  &fn_globe_q  &fn_globe_c  &trans  &trans  &trans  &trans  &trans  &fn_globe_n  &kp LC(F2)  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &kp DELETE  &trans  &trans  &trans  &trans  &trans  &kp HOME  &kp PG_UP  &kp PG_DN  &kp END  &trans
+&trans  &trans  &trans  &trans  &trans  &kp DELETE  &trans  &trans  &trans  &trans  &trans  &kp LG(LEFT)  &kp LA(PG_UP)  &kp LA(PG_DN)  &kp LG(RIGHT)  &trans
             >;
         };
 
