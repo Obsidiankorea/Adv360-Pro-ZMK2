@@ -351,6 +351,7 @@
         #include "macros.dtsi"
 
         // Mac Globe key: tap = Emoji & Symbols (Ctrl+Cmd+Space), hold = Globe (Globe+E/F/H/N/C/A, Globe+Ctrl+arrows...)
+
         globe_emoji: globe_emoji {
             compatible = "zmk,behavior-hold-tap";
             label = "GLOBE_EMOJI";
@@ -530,14 +531,14 @@
         bl1: bl1 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 1>;  // BT1 = Mac -> Mac layer
+            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 0>;  // BT1 = Mac -> Mac layer
             label = "BL1";
         };
 
         bt2: bt2 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 1 &to 0>;  // BT2 = Windows -> Windows layer
+            bindings = <&out OUT_BLE &bt BT_SEL 1 &to 1>;  // BT2 = Windows -> Windows layer
             label = "BT2";
         };
 
@@ -590,11 +591,11 @@
             // The &tog 1 key (left home row, 7th) is the manual emergency switch between Windows and Mac.
 
             bindings = <
-&left_backlit         &kp NUMBER_1   &kp NUMBER_2  &x_3                &kp N4        &kp N5     &kp F1                                                                                                                                          &kp MINUS      &kp NUMBER_6  &kp SEMI  &kp Y         &kp PG_UP  &kp PG_DN              &kp EQUAL
-&kp TAB               &kp N0         &kp W         &kp E               &kp R         &mkp LCLK  &mkp RCLK                                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
-&mt LGUI ESC  &kp A          &kp S         &kp D               &kp F         &kp G      &tog 1                         &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7         &mt LS(LA(LGUI)) F9  &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
-&kp RIGHT_SHIFT       &pht RSHFT Z   &kp Q         &kp C               &kp T         &kp V                                                              &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                                      &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
-&td0_ls               &pht3 7 LGUI  &kp LGUI     &mt LCTRL RGUI  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL         &mt LA(LG(LCTRL)) F5      &hklt LA(LG(LCTRL)) 2     &pht4 7 ENTER                 &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &globe_emoji GLOBE LC(LG(SPACE))
+&left_backlit    &kp NUMBER_1  &kp NUMBER_2  &x_3            &kp N4        &kp N5     &kp F1                                                                                                                          &kp MINUS      &kp NUMBER_6  &kp SEMI  &kp Y         &kp PG_UP  &kp PG_DN              &kp EQUAL
+&kp TAB          &kp N0        &kp W         &kp E           &kp R         &mkp LCLK  &mkp RCLK                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
+&mt LGUI ESC     &kp A         &kp S         &kp D           &kp F         &kp G      &tog 1                         &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7          &mt LS(LA(LGUI)) F9    &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
+&kp RIGHT_SHIFT  &pht RSHFT Z  &kp Q         &kp C           &kp T         &kp V                                                           &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                         &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
+&td0_ls          &pht3 7 LGUI  &kp LGUI      &mt LCTRL RGUI  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL      &mt LA(LG(LCTRL)) F5         &hklt LA(LG(LCTRL)) 2  &pht4 7 ENTER          &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &globe_emoji (GLOBE) LC(LG(SPACE))
             >;
         };
 
@@ -620,11 +621,11 @@
 
         layer_mod {
             bindings = <
-&none         &bl1          &bt2          &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &studio_unlock                                            &trans                  &none  &none       &none       &none  &none            &none
-&none         &none         &none         &none         &none         &none         &bootloader                                               &bootloader             &none  &none       &none       &none  &none            &none
-&none         &none         &none         &none         &none         &none         &none           &none  &none      &bt BT_CLR  &none       &rgb_ug RGB_MEFS_CMD 5  &none  &none       &none       &none  &none            &bootloader
-&usb_connect  &usb_connect  &none         &none         &none         &none                                &none      &none                                           &none  &none       &none       &none  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_INC
-&out OUT_BLE  &bl1          &bt2          &bt3          &bt4                        &bt5            &bt5   &none      &none       &bl BL_TOG  &rgb_ug RGB_TOG                &bl BL_INC  &bl BL_DEC  &none  &kp C_VOL_DN     &kp C_BRIGHTNESS_DEC
+&none         &bl1          &bt2   &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &studio_unlock                                            &trans                  &none  &none       &none       &none  &none            &none
+&none         &none         &none  &none         &none         &none         &bootloader                                               &bootloader             &none  &none       &none       &none  &none            &none
+&none         &none         &none  &none         &none         &none         &none           &none  &none      &bt BT_CLR  &none       &rgb_ug RGB_MEFS_CMD 5  &none  &none       &none       &none  &none            &bootloader
+&usb_connect  &usb_connect  &none  &none         &none         &none                                &none      &none                                           &none  &none       &none       &none  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_INC
+&out OUT_BLE  &bl1          &bt2   &bt3          &bt4                        &bt5            &bt5   &none      &none       &bl BL_TOG  &rgb_ug RGB_TOG                &bl BL_INC  &bl BL_DEC  &none  &kp C_VOL_DN     &kp C_BRIGHTNESS_DEC
             >;
         };
 
