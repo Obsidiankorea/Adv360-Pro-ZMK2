@@ -647,7 +647,7 @@
 &kp TAB          &kp N0        &kp W         &kp E           &kp R         &mkp LCLK  &mkp RCLK                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
 &mt LGUI ESC     &kp A         &kp S         &kp D           &kp F         &kp G      &fn_globe_d                    &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7          &mt LS(LA(LGUI)) F9    &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
 &kp RIGHT_SHIFT  &pht RSHFT Z  &kp Q         &kp C           &kp T         &kp V                                                           &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                         &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
-&td0_ls          &pht3 7 LGUI  &kp LGUI      &mt LCTRL RGUI  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL      &mt LA(LG(LCTRL)) F5         &hklt LA(LG(LCTRL)) 2  &pht4 7 ENTER          &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &globe_fn (10) LC(LG(SPACE))
+&td0_ls          &pht3 7 LGUI  &kp LGUI      &mt LCTRL RGUI  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL      &mt LA(LG(LCTRL)) F5         &hklt LA(LG(LCTRL)) 2  &pht4 7 ENTER          &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &globe_fn (9) LC(LG(SPACE))
             >;
         };
 
@@ -742,6 +742,16 @@
 &trans  &trans  &trans        &trans        &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &kp LEFT   &kp DOWN      &kp RIGHT      &trans  &trans
 &trans  &trans  &kp NUMBER_1  &kp NUMBER_2  &trans  &trans                  &trans      &trans                  &trans  &kp PG_UP  &kp SPACE     &kp PAGE_DOWN  &trans  &trans
 &trans  &trans  &trans        &kp N0        &trans          &trans  &trans  &trans      &trans  &trans  &trans          &trans     &trans        &trans         &trans  &trans
+            >;
+        };
+
+        layer_11 {
+            bindings = <
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                      &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans                                      &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans  &trans                  &trans      &trans                  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &trans  &trans  &trans          &trans  &trans  &trans      &trans  &trans  &trans          &trans  &trans  &trans  &trans  &trans
             >;
         };
     };
