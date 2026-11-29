@@ -354,11 +354,13 @@
         //   Alt(Opt) + Left/Right       -> Cmd+[ / Cmd+]   back / forward
         //   Ctrl spot (Cmd) + Left/Right -> Opt+Left/Right  word jump (Shift still selects)
         //   Ctrl spot (Cmd) + Backspace  -> Opt+Backspace   delete word
+
         mac_left_word: mac_left_word {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_LEFT_WORD";
             #binding-cells = <0>;
             bindings = <&kp LEFT>, <&kp LA(LEFT)>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
@@ -367,6 +369,7 @@
             label = "MAC_LEFT";
             #binding-cells = <0>;
             bindings = <&mac_left_word>, <&kp LG(LEFT_BRACKET)>;
+
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
@@ -375,6 +378,7 @@
             label = "MAC_RIGHT_WORD";
             #binding-cells = <0>;
             bindings = <&kp RIGHT>, <&kp LA(RIGHT)>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
@@ -383,6 +387,7 @@
             label = "MAC_RIGHT";
             #binding-cells = <0>;
             bindings = <&mac_right_word>, <&kp LG(RIGHT_BRACKET)>;
+
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
@@ -391,6 +396,7 @@
             label = "MAC_BSPC";
             #binding-cells = <0>;
             bindings = <&kp BACKSPACE>, <&kp LA(BACKSPACE)>;
+
             mods = <(MOD_LGUI|MOD_RGUI)>;
         };
 
@@ -699,11 +705,11 @@
             // The &tog 1 key (left home row, 7th) is the manual emergency switch between Windows and Mac.
 
             bindings = <
-&left_backlit    &kp NUMBER_1  &kp NUMBER_2      &x_3               &kp N4        &kp N5     &kp F1                                                                                                                          &kp MINUS      &kp NUMBER_6  &kp SEMI  &kp Y         &kp PG_UP  &kp PG_DN              &kp EQUAL
-&kp TAB          &kp N0        &kp W             &kp E              &kp R         &mkp LCLK  &mkp RCLK                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
-&mt LGUI ESC     &kp A         &kp S             &kp D              &kp F         &kp G      &fn_globe_d                    &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7          &mt LS(LA(LGUI)) F9    &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
-&kp RIGHT_SHIFT  &pht RSHFT Z  &kp Q             &kp C              &kp T         &kp V                                                           &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                         &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
-&td0_ls          &pht3 7 LGUI  &kp LEFT_CONTROL  &mt LEFT_WIN RGUI  &kp LEFT_ALT             &hm_mac LA(RIGHT_SHIFT) 0  &mt LEFT_ALT DEL      &mt LA(LG(LCTRL)) F5         &hklt LA(LG(LCTRL)) 2  &pht4 7 ENTER          &pht3 2 SPACE                &mac_left  &kp UP_ARROW  &kp DOWN   &mac_right              &globe_fn (9) LC(LG(SPACE))
+&left_backlit    &kp NUMBER_1  &kp NUMBER_2      &x_3               &kp N4        &kp N5     &kp F1                                                                                                                      &kp MINUS      &kp NUMBER_6  &kp SEMI   &kp Y         &kp PG_UP  &kp PG_DN              &kp EQUAL
+&kp TAB          &kp N0        &kp W             &kp E              &kp R         &mkp LCLK  &mkp RCLK                                                                                                                   &kp F12        &kp SQT       &kp U      &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
+&mt LGUI ESC     &kp A         &kp S             &kp D              &kp F         &kp G      &fn_globe_d                &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7          &mt LS(LA(LGUI)) F9    &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J      &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
+&kp RIGHT_SHIFT  &pht RSHFT Z  &kp Q             &kp C              &kp T         &kp V                                                       &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                         &kp B         &nj        &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
+&td0_ls          &pht3 7 LGUI  &kp LEFT_CONTROL  &mt LEFT_WIN RGUI  &kp LEFT_ALT             &hm_mac LA(RIGHT_SHIFT) 0  &mt LEFT_ALT DEL      &mt LA(LG(LCTRL)) F5         &hklt LA(LG(LCTRL)) 2  &pht4 7 ENTER          &pht3 2 SPACE                &mac_left  &kp UP_ARROW  &kp DOWN   &mac_right             &globe_fn (9) LC(LG(SPACE))
             >;
         };
 
@@ -783,11 +789,11 @@
             // Q Quick Note, D dictation, arrows = Home/End/PgUp/PgDn, Backspace = forward Delete.
 
             bindings = <
-&trans  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &trans             &trans         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
-&trans  &trans                &trans                &kp LC(LG(SPACE))  &trans         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
-&trans  &kp LC(F3)            &trans                &fn_globe_d        &kp LC(LG(F))  &trans  &trans      &trans  &trans      &trans  &trans  &trans  &kp F11  &trans       &trans      &trans     &trans   &trans
-&trans  &trans                &fn_globe_q           &fn_globe_c        &trans         &trans                      &trans      &trans                  &trans   &fn_globe_n  &kp LC(F2)  &trans     &trans   &trans
-&trans  &trans                &trans                &trans             &trans                 &kp DELETE  &trans  &trans      &trans  &trans  &trans           &kp HOME     &kp PG_UP   &kp PG_DN  &kp END  &trans
+&trans  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &trans               &trans         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
+&trans  &trans                &trans                &kp LC(LG(SPACE))    &trans         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
+&trans  &kp LC(F3)            &trans                &kp C_VOICE_COMMAND  &kp LC(LG(F))  &trans  &trans      &trans  &trans      &trans  &trans  &trans  &kp F11  &trans       &trans      &trans     &trans   &trans
+&trans  &trans                &fn_globe_q           &fn_globe_c          &trans         &trans                      &trans      &trans                  &trans   &fn_globe_n  &kp LC(F2)  &trans     &trans   &trans
+&trans  &trans                &trans                &trans               &trans                 &kp DELETE  &trans  &trans      &trans  &trans  &trans           &kp HOME     &kp PG_UP   &kp PG_DN  &kp END  &trans
             >;
         };
 
