@@ -350,6 +350,16 @@
     behaviors {
         #include "macros.dtsi"
 
+        // Mac Globe key: tap = Emoji & Symbols (Ctrl+Cmd+Space), hold = Globe (Globe+E/F/H/N/C/A, Globe+Ctrl+arrows...)
+        globe_emoji: globe_emoji {
+            compatible = "zmk,behavior-hold-tap";
+            label = "GLOBE_EMOJI";
+            #binding-cells = <2>;
+            flavor = "hold-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&kp>, <&kp>;
+        };
+
         hm: homerow_mods {
             compatible = "zmk,behavior-hold-tap";
             label = "HOMEROW_MODS";
@@ -584,7 +594,7 @@
 &kp TAB               &kp N0         &kp W         &kp E               &kp R         &mkp LCLK  &mkp RCLK                                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
 &mt LGUI ESC  &kp A          &kp S         &kp D               &kp F         &kp G      &tog 1                         &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7         &mt LS(LA(LGUI)) F9  &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
 &kp RIGHT_SHIFT       &pht RSHFT Z   &kp Q         &kp C               &kp T         &kp V                                                              &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                                      &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
-&td0_ls               &pht3 7 LGUI  &kp LGUI     &mt LCTRL RGUI  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL         &mt LA(LG(LCTRL)) F5      &hklt LA(LG(LCTRL)) 2     &pht4 7 ENTER                 &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &kp SEMI
+&td0_ls               &pht3 7 LGUI  &kp LGUI     &mt LCTRL RGUI  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL         &mt LA(LG(LCTRL)) F5      &hklt LA(LG(LCTRL)) 2     &pht4 7 ENTER                 &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &globe_emoji GLOBE LC(LG(SPACE))
             >;
         };
 
