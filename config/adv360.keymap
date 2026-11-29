@@ -350,6 +350,62 @@
     behaviors {
         #include "macros.dtsi"
 
+        // Mac layer only: Windows finger habits on macOS (external keyboards)
+        //   Alt(Opt) + Left/Right       -> Cmd+[ / Cmd+]   back / forward
+        //   Ctrl spot (Cmd) + Left/Right -> Opt+Left/Right  word jump (Shift still selects)
+        //   Ctrl spot (Cmd) + Backspace  -> Opt+Backspace   delete word
+        mac_left_word: mac_left_word {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_LEFT_WORD";
+            #binding-cells = <0>;
+            bindings = <&kp LEFT>, <&kp LA(LEFT)>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+
+        mac_left: mac_left {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_LEFT";
+            #binding-cells = <0>;
+            bindings = <&mac_left_word>, <&kp LG(LEFT_BRACKET)>;
+            mods = <(MOD_LALT|MOD_RALT)>;
+        };
+
+        mac_right_word: mac_right_word {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_RIGHT_WORD";
+            #binding-cells = <0>;
+            bindings = <&kp RIGHT>, <&kp LA(RIGHT)>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+
+        mac_right: mac_right {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_RIGHT";
+            #binding-cells = <0>;
+            bindings = <&mac_right_word>, <&kp LG(RIGHT_BRACKET)>;
+            mods = <(MOD_LALT|MOD_RALT)>;
+        };
+
+        mac_bspc: mac_bspc {
+            compatible = "zmk,behavior-mod-morph";
+            label = "MAC_BSPC";
+            #binding-cells = <0>;
+            bindings = <&kp BACKSPACE>, <&kp LA(BACKSPACE)>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+
+        hm_mac: hm_mac {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HM_MAC";
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick_tap_ms = <175>;
+            flavor = "tap-preferred";
+            bindings = <&kp>, <&mac_bspc>;
+
+            hold-trigger-key-positions = <71 72 73 74 64 63 62 57 29 31 42 55 41 48 50 51 49 30 32 33 19 18 17 16 56 43 23 24 25 54 40 22 1 3 2 5 4 8 9 10 11 12 13 27 15 47 69 26 44 58>;
+        };
+
         // Mac Globe key: tap = Emoji & Symbols (Ctrl+Cmd+Space), hold = Mac fn layer
 
         globe_fn: globe_fn {
@@ -647,7 +703,7 @@
 &kp TAB          &kp N0        &kp W             &kp E              &kp R         &mkp LCLK  &mkp RCLK                                                                                                                       &kp F12        &kp SQT       &kp U     &kp I         &kp O      &kp F18                &kp NON_US_BACKSLASH
 &mt LGUI ESC     &kp A         &kp S             &kp D              &kp F         &kp G      &fn_globe_d                    &mt LS(LG(LCTRL)) F4  &mt LS(LA(LGUI)) F7          &mt LS(LA(LGUI)) F9    &mt LG(LS(LCTRL)) F10  &kp SEMICOLON  &kp H         &kp J     &kp K         &kp L      &pht5_semicolon 3 DOT  &tog 2
 &kp RIGHT_SHIFT  &pht RSHFT Z  &kp Q             &kp C              &kp T         &kp V                                                           &mt LS(LC(LEFT_ALT)) F6      &mt LC(LA(LSHFT)) F8                                         &kp B         &nj       &kp M         &kp P      &pht2 LSHFT COMMA      &mt RIGHT_SHIFT DOT
-&td0_ls          &pht3 7 LGUI  &kp LEFT_CONTROL  &mt LEFT_WIN RGUI  &kp LEFT_ALT             &hm LA(RIGHT_SHIFT) BACKSPACE  &mt LEFT_ALT DEL      &mt LA(LG(LCTRL)) F5         &hklt LA(LG(LCTRL)) 2  &pht4 7 ENTER          &pht3 2 SPACE                &kp LEFT  &kp UP_ARROW  &kp DOWN   &kp RIGHT              &globe_fn (9) LC(LG(SPACE))
+&td0_ls          &pht3 7 LGUI  &kp LEFT_CONTROL  &mt LEFT_WIN RGUI  &kp LEFT_ALT             &hm_mac LA(RIGHT_SHIFT) 0  &mt LEFT_ALT DEL      &mt LA(LG(LCTRL)) F5         &hklt LA(LG(LCTRL)) 2  &pht4 7 ENTER          &pht3 2 SPACE                &mac_left  &kp UP_ARROW  &kp DOWN   &mac_right              &globe_fn (9) LC(LG(SPACE))
             >;
         };
 
