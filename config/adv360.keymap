@@ -528,17 +528,17 @@
             tap-ms = <5>;
         };
 
-        bl1: bl1 {
+        bl0: bl1 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 0>;  // BT1 = Mac -> Mac layer
+            bindings = <&out OUT_BLE &bt BT_SEL 0 &to 1>;  // BT1 = Mac -> Mac layer
             label = "BL1";
         };
 
-        bt2: bt2 {
+        bt1: bt2 {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 1 &to 1>;  // BT2 = Windows -> Windows layer
+            bindings = <&out OUT_BLE &bt BT_SEL 1 &to 0>;  // BT2 = Windows -> Windows layer
             label = "BT2";
         };
 
@@ -559,7 +559,7 @@
         bt5: new_macro {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            bindings = <&out OUT_BLE &bt BT_SEL 4>;
+            bindings = <&out OUT_BLE &bt BT_SEL 4 &to 0>;
             label = "NEW_MACRO";
         };
 
@@ -621,11 +621,11 @@
 
         layer_mod {
             bindings = <
-&none         &bl1          &bt2   &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &studio_unlock                                            &trans                  &none  &none       &none       &none  &none            &none
+&none         &bl0          &bt1   &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4  &studio_unlock                                            &trans                  &none  &none       &none       &none  &none            &none
 &none         &none         &none  &none         &none         &none         &bootloader                                               &bootloader             &none  &none       &none       &none  &none            &none
 &none         &none         &none  &none         &none         &none         &none           &none  &none      &bt BT_CLR  &none       &rgb_ug RGB_MEFS_CMD 5  &none  &none       &none       &none  &none            &bootloader
 &usb_connect  &usb_connect  &none  &none         &none         &none                                &none      &none                                           &none  &none       &none       &none  &kp C_VOLUME_UP  &kp C_BRIGHTNESS_INC
-&out OUT_BLE  &bl1          &bt2   &bt3          &bt4                        &bt5            &bt5   &none      &none       &bl BL_TOG  &rgb_ug RGB_TOG                &bl BL_INC  &bl BL_DEC  &none  &kp C_VOL_DN     &kp C_BRIGHTNESS_DEC
+&out OUT_BLE  &bl0          &bt1   &bt3          &bt4                        &bt5            &bt5   &none      &none       &bl BL_TOG  &rgb_ug RGB_TOG                &bl BL_INC  &bl BL_DEC  &none  &kp C_VOL_DN     &kp C_BRIGHTNESS_DEC
             >;
         };
 
