@@ -813,7 +813,7 @@
             // Q Quick Note, D dictation, arrows = Home/End/PgUp/PgDn, Backspace = forward Delete.
 
             bindings = <
-&trans  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &trans               &trans         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
+&trans  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &trans               &kp PAUSE_BREAK         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
 &trans  &trans                &trans                &kp LC(LG(SPACE))    &trans         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
 &trans  &kp LC(F3)            &trans                &kp C_VOICE_COMMAND  &kp LC(LG(F))  &trans  &trans      &trans  &trans      &trans  &trans  &trans  &kp F11  &trans       &trans      &trans     &trans   &trans
 &trans  &trans                &fn_globe_q           &fn_globe_c          &trans         &trans                      &trans      &trans                  &trans   &fn_globe_n  &kp LC(F2)  &trans     &trans   &trans
