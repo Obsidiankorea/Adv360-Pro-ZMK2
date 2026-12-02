@@ -342,7 +342,8 @@
         };
 
         hangul {
-            bindings = <&kp F18>;
+            // K+L = 한/영: Right Alt (Windows Korean IME). On macOS Karabiner turns external Right Alt into F18.
+            bindings = <&kp RIGHT_ALT>;
             key-positions = <43 42>;
         };
     };
