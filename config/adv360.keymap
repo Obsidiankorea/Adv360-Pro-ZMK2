@@ -342,8 +342,9 @@
         };
 
         ralt2ddd {
-            bindings = <&kp RIGHT_ALT>;
+            bindings = <&kp F18>;
             key-positions = <43 42>;
+            layers = <1>;
         };
     };
 
@@ -375,41 +376,49 @@
 
         // Ctrl held: send the arrow exactly as pressed, same as the Windows layer
         // (Ctrl+Win+arrow -> Ctrl+Cmd+arrow switches desktops on macOS)
+
         mac_left: mac_left {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_LEFT";
             #binding-cells = <0>;
             bindings = <&mac_left_alt>, <&kp LEFT>;
+
             mods = <(MOD_LCTL|MOD_RCTL)>;
             keep-mods = <(MOD_LCTL|MOD_RCTL)>;
         };
 
         // Alt(Opt) + arrow -> Cmd+[ / Cmd+] (back / forward)
+
         mac_left_alt: mac_left_alt {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_LEFT_ALT";
             #binding-cells = <0>;
             bindings = <&mac_left_word>, <&kp LG(LEFT_BRACKET)>;
+
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
         // Ctrl held: send the arrow exactly as pressed, same as the Windows layer
         // (Ctrl+Win+arrow -> Ctrl+Cmd+arrow switches desktops on macOS)
+
         mac_right: mac_right {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_RIGHT";
             #binding-cells = <0>;
             bindings = <&mac_right_alt>, <&kp RIGHT>;
+
             mods = <(MOD_LCTL|MOD_RCTL)>;
             keep-mods = <(MOD_LCTL|MOD_RCTL)>;
         };
 
         // Alt(Opt) + arrow -> Cmd+[ / Cmd+] (back / forward)
+
         mac_right_alt: mac_right_alt {
             compatible = "zmk,behavior-mod-morph";
             label = "MAC_RIGHT_ALT";
             #binding-cells = <0>;
             bindings = <&mac_right_word>, <&kp LG(RIGHT_BRACKET)>;
+
             mods = <(MOD_LALT|MOD_RALT)>;
         };
 
@@ -813,11 +822,11 @@
             // Q Quick Note, D dictation, arrows = Home/End/PgUp/PgDn, Backspace = forward Delete.
 
             bindings = <
-&trans  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &trans               &kp PAUSE_BREAK         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
-&trans  &trans                &trans                &kp LC(LG(SPACE))    &trans         &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
-&trans  &kp LC(F3)            &trans                &kp C_VOICE_COMMAND  &kp LC(LG(F))  &trans  &trans      &trans  &trans      &trans  &trans  &trans  &kp F11  &trans       &trans      &trans     &trans   &trans
-&trans  &trans                &fn_globe_q           &fn_globe_c          &trans         &trans                      &trans      &trans                  &trans   &fn_globe_n  &kp LC(F2)  &trans     &trans   &trans
-&trans  &trans                &trans                &trans               &trans                 &kp DELETE  &trans  &trans      &trans  &trans  &trans           &kp HOME     &kp PG_UP   &kp PG_DN  &kp END  &trans
+&trans  &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &trans               &kp PAUSE_BREAK  &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
+&trans  &trans                &trans                &kp LC(LG(SPACE))    &trans           &trans  &trans                                          &trans  &trans   &trans       &trans      &trans     &trans   &trans
+&trans  &kp LC(F3)            &trans                &kp C_VOICE_COMMAND  &kp LC(LG(F))    &trans  &trans      &trans  &trans      &trans  &trans  &trans  &kp F11  &trans       &trans      &trans     &trans   &trans
+&trans  &trans                &fn_globe_q           &fn_globe_c          &trans           &trans                      &trans      &trans                  &trans   &fn_globe_n  &kp LC(F2)  &trans     &trans   &trans
+&trans  &trans                &trans                &trans               &trans                   &kp DELETE  &trans  &trans      &trans  &trans  &trans           &kp HOME     &kp PG_UP   &kp PG_DN  &kp END  &trans
             >;
         };
 
