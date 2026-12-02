@@ -341,12 +341,6 @@
             key-positions = <54 56>;
         };
 
-        ralt2ddd {
-            bindings = <&kp F18>;
-            key-positions = <43 42>;
-            layers = <1>;
-        };
-
         hangul {
             bindings = <&kp F18>;
             key-positions = <43 42>;
